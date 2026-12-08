@@ -1,0 +1,9 @@
+# Find the Role — Online V1
+Node.js 18+; no npm dependencies. Run `npm start` and open http://localhost:3000. For Render, create a Web Service from the GitHub repository, use `npm install` as build command and `npm start` as start command. Share the HTTPS URL or invite link. GitHub Pages alone cannot run the server.
+
+3–6 players. One role holder for 3 players, two for 4–6. Blank white innocent cards. Role holders share a behavior and see teammate names. Discussion 3–5 minutes; voting 90 seconds. Correct innocent guess +1, correct role +3, wrong role but correct suspect +1. Each role holder not identified as a suspect by any innocent earns +3. Scores accumulate across rounds.
+
+Server owns secret cards, timers and scoring. Browser polls every 1.2 seconds; no WebSocket dependency. Refresh reconnects using session storage. Rooms are in memory and expire after two hours of inactivity; restart loses rooms. No account system or production abuse protection. Host can advance phases if someone disconnects; no automatic host transfer during rounds. Optional experimental WebRTC audio uses public STUN only, no TURN; some networks will fail, and simultaneous microphone activation may cause negotiation conflicts. Use an external voice call as fallback. HTTPS required for microphone outside localhost. Browser and cross-network voice testing still required.
+
+## V2 3D preview
+Replace the files in the existing find-the-role-online directory, retaining Railway's root directory. Three.js loads from jsDelivr; the original controls remain usable if WebGL or CDN access fails. Procedural stylized avatars, orbit and first-person camera, drag to look and card animation. Idle gestures only; voice-driven animation and custom faces are not implemented. Browser rendering and real-device performance have not been verified.
